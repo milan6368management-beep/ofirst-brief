@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'First — Brief du site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF7EE;
+    --paper:#FFFFFF;
+    --ink:#20160F;
+    --ink-soft:#7A6A5C;
+    --tomato:#E8412A;
+    --tomato-deep:#C7321D;
+    --leaf:#157A4A;
+    --line:#E7DAC9;
+    --line-soft:#F0E6D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;
+    line-height:1.5;
+    padding:18px 14px 80px;
+    background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  .ticket{
+    max-width:600px;margin:0 auto;
+    background:var(--paper);
+    border-radius:20px;
+    box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(60,30,10,.35);
+    overflow:hidden;
+  }
+
+  /* ---- header ---- */
+  .head{
+    padding:26px 22px 20px;
+    border-bottom:2px dashed var(--line);
+    text-align:center;
+    position:relative;
+  }
+  .stamp{
+    display:inline-block;
+    font-family:"Spline Sans Mono",monospace;
+    font-size:11px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--tomato-deep);
+    border:1.5px solid var(--tomato);
+    border-radius:999px;
+    padding:5px 12px;margin-bottom:14px;
+  }
+  .head h1{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;font-size:clamp(30px,9vw,42px);
+    line-height:.98;letter-spacing:-.02em;
+  }
+  .head h1 .o{color:var(--tomato)}
+  .head p{color:var(--ink-soft);font-size:14px;margin-top:10px;max-width:42ch;margin-inline:auto}
+  .head .meta{
+    font-family:"Spline Sans Mono",monospace;
+    font-size:11px;color:var(--ink-soft);letter-spacing:.05em;
+    margin-top:14px;
+  }
+
+  /* ---- sections ---- */
+  .line{padding:22px 22px;border-bottom:2px dashed var(--line)}
+  .qhead{display:flex;gap:12px;align-items:baseline;margin-bottom:14px}
+  .num{
+    font-family:"Spline Sans Mono",monospace;
+    font-weight:600;font-size:13px;color:var(--tomato);
+    background:#FDEBE6;border-radius:8px;
+    padding:3px 8px;flex:none;
+  }
+  .qhead h2{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.2;
+  }
+  .hint{font-size:12.5px;color:var(--ink-soft);margin:-6px 0 14px 46px}
+
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 14px;
+    border:1.5px solid var(--line);border-radius:13px;
+    cursor:pointer;user-select:none;
+    font-size:15px;
+    transition:border-color .15s,background .15s;
+  }
+  .opt:hover{border-color:#D8C4AC}
+  .opt input{position:absolute;opacity:0;width:0;height:0}
+  .box{
+    flex:none;width:22px;height:22px;border-radius:7px;
+    border:2px solid var(--line);
+    display:grid;place-items:center;font-size:0;
+    transition:.15s;
+  }
+  .opt[data-type="radio"] .box{border-radius:50%}
+  .box svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:.15s}
+  .opt:has(input:checked){
+    border-color:var(--tomato);
+    background:#FEF2EF;
+  }
+  .opt:has(input:checked) .box{background:var(--tomato);border-color:var(--tomato)}
+  .opt:has(input:checked) .box svg{opacity:1;transform:scale(1);stroke:#fff}
+  .opt:has(input:focus-visible){outline:3px solid #F8C4B8;outline-offset:2px}
+
+  /* ---- remark ---- */
+  .remark-wrap{margin-top:12px}
+  .remark{
+    width:100%;font-family:"Inter",sans-serif;font-size:14px;color:var(--ink);
+    background:var(--cream);
+    border:1.5px solid var(--line);border-radius:11px;
+    padding:11px 13px;resize:vertical;min-height:44px;
+  }
+  .remark::placeholder{color:#B6A695}
+  .remark:focus{outline:none;border-color:var(--tomato);background:#fff}
+  textarea.remark{min-height:64px}
+
+  /* ---- footer / action ---- */
+  .foot{padding:24px 22px 28px;text-align:center}
+  .cta{
+    -webkit-appearance:none;appearance:none;border:none;cursor:pointer;
+    width:100%;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;
+    color:#fff;background:var(--tomato);
+    padding:16px;border-radius:14px;
+    box-shadow:0 10px 22px -10px var(--tomato);
+    transition:transform .12s,background .15s;
+  }
+  .cta:hover{background:var(--tomato-deep)}
+  .cta:active{transform:translateY(1px)}
+  .cta:focus-visible{outline:3px solid #F8C4B8;outline-offset:3px}
+  .foot .tip{font-size:12.5px;color:var(--ink-soft);margin-top:12px}
+
+  /* ---- result ---- */
+  .result{display:none;margin-top:22px;text-align:left}
+  .result.on{display:block}
+  .result h3{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;
+    display:flex;align-items:center;gap:8px;margin-bottom:10px;
+  }
+  .recap{
+    font-family:"Spline Sans Mono",monospace;font-size:12.5px;line-height:1.65;
+    white-space:pre-wrap;word-break:break-word;
+    background:var(--ink);color:#FBEFE2;
+    padding:16px;border-radius:13px;max-height:340px;overflow:auto;
+  }
+  .copy{
+    margin-top:10px;width:100%;
+    font-family:"Inter",sans-serif;font-weight:600;font-size:14px;
+    color:var(--ink);background:var(--cream);
+    border:1.5px solid var(--line);border-radius:11px;padding:12px;cursor:pointer;
+    transition:.15s;
+  }
+  .copy:hover{border-color:var(--tomato);color:var(--tomato-deep)}
+  .wa{
+    margin-top:12px;width:100%;cursor:pointer;border:none;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;
+    color:#fff;background:#1FA855;
+    padding:15px;border-radius:13px;
+    box-shadow:0 10px 22px -10px #1FA855;
+    transition:background .15s,transform .12s;
+  }
+  .wa:hover{background:#15823F}
+  .wa:active{transform:translateY(1px)}
+  .wa svg{width:21px;height:21px;flex:none}
+  .wa:focus-visible{outline:3px solid #A6E2BC;outline-offset:3px}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="ticket">
+
+  <header class="head">
+    <span class="stamp">Snack · Genève · Halal</span>
+    <h1><span class="o">O</span>'First</h1>
+    <p>Quelques questions pour créer ton site vitrine. Coche ce qui te parle, et ajoute une remarque si tu veux préciser. Pas de mauvaise réponse 😊</p>
+    <div class="meta">≈ 4 min · à remplir tranquillement</div>
+  </header>
+
+  <!-- 00 identité -->
+  <section class="line" id="ident">
+    <div class="qhead"><span class="num">★</span><h2>On commence par toi</h2></div>
+    <div class="opts">
+      <input class="remark" id="who" placeholder="Ton prénom / nom" style="min-height:46px">
+      <input class="remark" id="wTel" placeholder="Ton numéro WhatsApp" inputmode="tel" style="min-height:46px">
+    </div>
+  </section>
+
+  <!-- 01 -->
+  <section class="line" data-label="Style général">
+    <div class="qhead"><span class="num">01</span><h2>L'ambiance générale du site</h2></div>
+    <p class="hint">Choisis 1 ou 2 styles qui te ressemblent.</p>
+    <div class="opts" data-type="check">
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Moderne & épuré">Moderne & épuré</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Chaleureux & convivial">Chaleureux & convivial</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Street / urbain (esprit Pâquis)">Street / urbain (esprit Pâquis)</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Oriental / traditionnel">Oriental / traditionnel</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Premium / chic">Premium / chic</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Remarque (facultatif)"></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="line" data-label="Couleurs">
+    <div class="qhead"><span class="num">02</span><h2>Les couleurs du site</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q2" data-val="Rouge & blanc (classique snack)">Rouge & blanc (classique snack)</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q2" data-val="Noir & doré (chic)">Noir & doré (chic)</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q2" data-val="Vert & blanc (frais)">Vert & blanc (frais)</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q2" data-val="Orange & crème (chaleureux)">Orange & crème (chaleureux)</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q2" data-val="Bleu & blanc (propre / moderne)">Bleu & blanc (propre / moderne)</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q2" data-val="Autre (voir remarque)">Autre couleur</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Une couleur que tu adores ou que tu ne veux surtout pas ?"></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="line" data-label="Logo">
+    <div class="qhead"><span class="num">03</span><h2>Le logo</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q3" data-val="J'ai déjà un logo, je l'envoie">J'ai déjà un logo (je te l'envoie)</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q3" data-val="J'ai un logo mais je veux le refaire">J'ai un logo mais je veux le refaire</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q3" data-val="Pas de logo, à créer">Pas de logo, j'aimerais en créer un</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Remarque (facultatif)"></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="line" data-label="Sections de la page">
+    <div class="qhead"><span class="num">04</span><h2>Ce qu'on met sur le site</h2></div>
+    <p class="hint">Coche tout ce qui t'intéresse.</p>
+    <div class="opts">
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Accueil avec belle photo + bouton commander">Accueil avec belle photo + bouton commander</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="La carte / le menu">La carte / le menu</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Nos spécialités / coups de cœur">Nos spécialités / coups de cœur</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Galerie photos">Galerie photos</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Avis Google des clients">Avis Google des clients</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Horaires & accès (plan)">Horaires & accès (plan)</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="À propos / notre histoire">À propos / notre histoire</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Contact">Contact</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Autre chose à ajouter sur le site ?"></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="line" data-label="Présentation du menu">
+    <div class="qhead"><span class="num">05</span><h2>Comment montrer le menu</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q5" data-val="Menu complet avec photo de chaque plat">Menu complet avec une photo par plat</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q5" data-val="Menu par catégories sans photos">Menu par catégories, sans photos</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q5" data-val="Plats phares en avant + WhatsApp pour le reste">Quelques plats phares + WhatsApp pour le reste</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q5" data-val="Menu téléchargeable (PDF)">Menu téléchargeable (PDF)</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="On affiche les prix sur le site ? (oui / non)"></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="line" data-label="Bouton commande WhatsApp">
+    <div class="qhead"><span class="num">06</span><h2>Le bouton commande WhatsApp</h2></div>
+    <p class="hint">Où placer le bouton qui ouvre le restobot ? (coche un ou plusieurs)</p>
+    <div class="opts">
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Gros bouton dès l'accueil">Gros bouton dès l'accueil</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Bouton flottant qui suit partout">Bouton flottant qui suit partout</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="En haut du site (barre fixe)">En haut du site (barre fixe)</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="À côté de chaque plat">À côté de chaque plat</label>
+    </div>
+    <p class="hint" style="margin-top:14px">Le texte du bouton :</p>
+    <div class="opts">
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q6t" data-val="Commander sur WhatsApp">« Commander sur WhatsApp »</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q6t" data-val="Commander maintenant">« Commander maintenant »</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q6t" data-val="Je commande 🍔">« Je commande 🍔 »</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q6t" data-val="Autre (voir remarque)">Autre (voir remarque)</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Ton idée de texte pour le bouton ?"></div>
+  </section>
+
+  <!-- 07 -->
+  <section class="line" data-label="Livraison / sur place">
+    <div class="qhead"><span class="num">07</span><h2>Façons de commander</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Sur place">Sur place</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="À emporter">À emporter</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Livraison (plateformes)">Livraison (Smood, Uber Eats, Just Eat…)</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Click & collect">Click & collect</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Quelles plateformes de livraison utilises-tu ?"></div>
+  </section>
+
+  <!-- 08 -->
+  <section class="line" data-label="Infos pratiques">
+    <div class="qhead"><span class="num">08</span><h2>Infos à afficher</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Horaires d'ouverture">Horaires d'ouverture</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Adresse + plan Google Maps">Adresse + plan Google Maps</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Numéro de téléphone">Numéro de téléphone</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Lien WhatsApp direct">Lien WhatsApp direct</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Badge Halal certifié">Badge « Halal certifié »</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Remarque (facultatif)"></div>
+  </section>
+
+  <!-- 09 -->
+  <section class="line" data-label="Photos & contenus">
+    <div class="qhead"><span class="num">09</span><h2>Les photos</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q9" data-val="J'ai déjà de belles photos">J'ai déjà de belles photos</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q9" data-val="J'ai quelques photos à améliorer">J'ai quelques photos à améliorer</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q9" data-val="J'ai besoin d'un shooting photo">J'ai besoin d'un shooting photo</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Tu veux aussi une vidéo / du drone ?"></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="line" data-label="Réseaux sociaux">
+    <div class="qhead"><span class="num">10</span><h2>Réseaux à relier</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Instagram">Instagram</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="TikTok">TikTok</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Facebook">Facebook</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Snapchat">Snapchat</label>
+      <label class="opt" data-type="check"><span class="box">${check}</span><input type="checkbox" data-val="Fiche Google établissement">Fiche Google établissement</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Colle tes liens / @ ici si tu veux"></div>
+  </section>
+
+  <!-- 11 -->
+  <section class="line" data-label="Langues">
+    <div class="qhead"><span class="num">11</span><h2>Langues du site</h2></div>
+    <div class="opts">
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q11" data-val="Français seulement">Français seulement</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q11" data-val="Français + Anglais">Français + Anglais</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q11" data-val="Français + Arabe">Français + Arabe</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q11" data-val="Français + Anglais + Arabe">Français + Anglais + Arabe</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Remarque (facultatif)"></div>
+  </section>
+
+  <!-- 12 -->
+  <section class="line" data-label="Objectif n°1">
+    <div class="qhead"><span class="num">12</span><h2>Le but n°1 du site</h2></div>
+    <p class="hint">Le plus important pour toi, en une réponse.</p>
+    <div class="opts">
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q12" data-val="Donner faim et montrer le menu">Donner faim et montrer le menu</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q12" data-val="Récupérer un max de commandes WhatsApp">Récupérer un max de commandes WhatsApp</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q12" data-val="Faire connaître le snack (notoriété)">Faire connaître le snack</label>
+      <label class="opt" data-type="radio"><span class="box">${check}</span><input type="radio" name="q12" data-val="Rassurer (avis, halal, propreté)">Rassurer (avis, halal, propreté)</label>
+    </div>
+    <div class="remark-wrap"><input class="remark" placeholder="Remarque (facultatif)"></div>
+  </section>
+
+  <!-- 13 -->
+  <section class="line" data-label="Inspiration & divers">
+    <div class="qhead"><span class="num">13</span><h2>Inspiration & le mot de la fin</h2></div>
+    <div class="remark-wrap"><textarea class="remark" placeholder="Un site ou un compte Insta dont tu aimes le style ? Colle le lien. Et tout ce que tu veux ajouter…"></textarea></div>
+  </section>
+
+  <footer class="foot">
+    <button class="cta" id="go">Générer le récap ✦</button>
+    <p class="tip">Le récap apparaît juste en dessous — envoie-le à Milan.</p>
+
+    <div class="result" id="result">
+      <h3>🧾 Récap — Brief site O'First</h3>
+      <div class="recap" id="recap"></div>
+      <button class="wa" id="send">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.738-.957zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+        Envoyer à Milan sur WhatsApp
+      </button>
+      <button class="copy" id="copy">Copier le récap</button>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // inject check icon into every .box placeholder
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  document.querySelectorAll('.box').forEach(b=>{ b.innerHTML = CHECK; });
+
+  function buildRecap(){
+    const lines = document.querySelectorAll('.line[data-label]');
+    const who = document.getElementById('who').value.trim();
+    const tel = document.getElementById('wTel').value.trim();
+    let out = "BRIEF SITE VITRINE — O'FIRST (snack halal, Genève)\\n";
+    out += "Objectif : site vitrine qui redirige vers le restobot WhatsApp\\n";
+    if(who) out += "De la part de : " + who + "\\n";
+    if(tel) out += "WhatsApp : " + tel + "\\n";
+    out += "─────────────────────────────\\n";
+    lines.forEach(line=>{
+      const label = line.dataset.label;
+      const checked = [...line.querySelectorAll('input:checked')].map(i=>i.dataset.val);
+      const remarkEl = line.querySelector('.remark');
+      const remark = remarkEl ? remarkEl.value.trim() : '';
+      let val = checked.length ? checked.join(', ') : (remark ? '—' : '(non répondu)');
+      out += "• " + label + " : " + val + "\\n";
+      if(remark) out += "   ↳ remarque : " + remark + "\\n";
+    });
+    out += "─────────────────────────────";
+    return out;
+  }
+
+  document.getElementById('go').addEventListener('click', ()=>{
+    document.getElementById('recap').textContent = buildRecap();
+    const r = document.getElementById('result');
+    r.classList.add('on');
+    r.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('send').addEventListener('click', ()=>{
+    const txt = document.getElementById('recap').textContent || buildRecap();
+    const url = "https://wa.me/33783851924?text=" + encodeURIComponent(txt);
+    window.open(url, "_blank");
+  });
+
+  document.getElementById('copy').addEventListener('click', async (e)=>{
+    const txt = document.getElementById('recap').textContent;
+    try{
+      await navigator.clipboard.writeText(txt);
+      e.target.textContent = "✓ Copié !";
+    }catch(err){
+      const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');ta.remove();
+      e.target.textContent = "✓ Copié !";
+    }
+    setTimeout(()=>{e.target.textContent="Copier le récap";},1800);
+  });
+</script>
+</body>
+</html>
